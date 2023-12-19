@@ -17,3 +17,4 @@ Require-Bundle: org.eclipse.core.runtime,
  org.globaltester.base.ui,
  org.globaltester.logging.legacy
 Export-Package: org.globaltester.logging.logfileeditor.ui.editors
+Automatic-Module-Name: org.globaltester.logging.logfileeditor.ui

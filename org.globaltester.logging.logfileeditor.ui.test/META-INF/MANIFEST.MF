@@ -7,3 +7,4 @@ Bundle-Vendor: secunet Security Networks AG
 Fragment-Host: org.globaltester.logging.logfileeditor.ui
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Require-Bundle: org.junit
+Automatic-Module-Name: org.globaltester.logging.logfileeditor.ui.test
