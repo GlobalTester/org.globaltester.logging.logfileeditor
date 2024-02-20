@@ -5,6 +5,6 @@ Bundle-SymbolicName: org.globaltester.logging.logfileeditor.ui.test
 Bundle-Version: 3.9.0.qualifier
 Bundle-Vendor: secunet Security Networks AG
 Fragment-Host: org.globaltester.logging.logfileeditor.ui
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Require-Bundle: org.junit
 Automatic-Module-Name: org.globaltester.logging.logfileeditor.ui.test
