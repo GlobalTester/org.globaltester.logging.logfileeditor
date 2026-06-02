@@ -82,15 +82,27 @@ public class ApduScanner implements ITokenScanner {
 		// reset tokens
 		tokens = new LinkedList<TokenInformation>();
 
-		// IMPL check leading description and add token
-		offset += 24; // skip leading description
-
-		// add token for apdu head
-		int headLength = 11;
-		tokens.add(new TokenInformation(headToken, offset, headLength));
-		offset += headLength + 1;
-
 		try {
+			// IMPL check leading description and add token
+			offset += 17; // skip "=> Command APDU ["
+			// now skip line break
+			var lineEndingByteCount = 0;
+			if (document.get(offset,1).charAt(0) == '\r') {
+				offset ++;
+				lineEndingByteCount++;
+			}
+			if (document.get(offset,1).charAt(0) == '\n') {
+				offset++;
+				lineEndingByteCount++;
+			}
+			var isDoubleByteLineEnding = lineEndingByteCount == 2;
+			offset += 6; // skip hex line number
+
+			// add token for apdu head
+			int headLength = 11;
+			tokens.add(new TokenInformation(headToken, offset, headLength));
+			offset += headLength + 1;
+			
 			// add token for Lc byte
 			String lcString = document.get(offset, 2);
 
@@ -116,14 +128,16 @@ public class ApduScanner implements ITokenScanner {
 					int lcBytes = (lcLength == 2) ? 1 : 3;
 					int skipLines = lc / bytesPerLine;
 					int skipBytes = (lc % bytesPerLine);
+					
+					
 					if (skipBytes + headBytes + lcBytes >= bytesPerLine) {
 						skipLines++;
 						skipBytes -= bytesPerLine;
 					}
 
-					offset += skipLines * 72;
+					offset += skipLines * (71 + (isDoubleByteLineEnding ? 2:1));
 					offset += skipBytes * 3;
-
+					
 					// add token for Le
 					String leString = document.get(offset, 2);
 					if (!"  ".equals(leString)) {
@@ -153,10 +167,10 @@ public class ApduScanner implements ITokenScanner {
 				}
 			}
 			// add default token for rest of region
-			 int rangeLength = regionLength-(offset-regionOffset);
-			 if (rangeLength > 0) {
-				 tokens.add(new TokenInformation(Token.UNDEFINED, offset, rangeLength));
-			 }
+			int rangeLength = regionLength-(offset-regionOffset);
+			if (rangeLength > 0) {
+				tokens.add(new TokenInformation(Token.UNDEFINED, offset, rangeLength));
+			}
 		} catch (BadLocationException e) {
 			GtErrorLogger.log(Activator.PLUGIN_ID, e);
 			e.printStackTrace();
