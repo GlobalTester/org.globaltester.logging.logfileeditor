@@ -149,7 +149,7 @@ public class ApduScanner implements ITokenScanner {
 							tokens.add(new TokenInformation(leToken, offset, 2));
 
 							// Undefined token from behind the first le byte till before the second
-							int lineBreakLength = 24;
+							int lineBreakLength = 23 + (isDoubleByteLineEnding ? 2:1);
 							tokens.add(new TokenInformation(Token.UNDEFINED,
 									offset + 3, lineBreakLength));
 							
